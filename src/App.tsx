@@ -536,7 +536,7 @@ function LiftTrackerApp() {
       <div className="min-h-screen bg-[#0A0B0D] flex items-center justify-center">
         <div className="w-10 h-10 rounded-xl overflow-hidden animate-pulse">
           <img
-            src="/src/assets/images/lifttracker_icon_1798590626090.jpg"
+            src="/src/assets/images/lifttracker_dumbbell_icon.png"
             alt="LiftTracker"
             className="w-full h-full object-cover"
           />
@@ -569,7 +569,7 @@ function LiftTrackerApp() {
           <div className="flex items-center gap-3 px-1">
             <div className="w-9 h-9 rounded-xl overflow-hidden shrink-0">
               <img
-                src="/src/assets/images/lifttracker_icon_1798590626090.jpg"
+                src="/src/assets/images/lifttracker_dumbbell_icon.png"
                 alt="LiftTracker"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -624,7 +624,7 @@ function LiftTrackerApp() {
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-7 h-7 rounded-lg overflow-hidden shrink-0">
               <img
-                src="/src/assets/images/lifttracker_icon_1798590626090.jpg"
+                src="/src/assets/images/lifttracker_dumbbell_icon.png"
                 alt="LiftTracker"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

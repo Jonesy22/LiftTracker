@@ -30,7 +30,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#131519] shrink-0">
               <img
-                src="/src/assets/images/lifttracker_icon_1798590626090.jpg"
+                src="/src/assets/images/lifttracker_dumbbell_icon.png"
                 alt="LiftTracker logo"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
