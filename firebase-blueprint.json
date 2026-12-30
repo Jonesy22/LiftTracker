@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account preferences and training settings synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Private user email address."
+        },
+        "weightUnit": {
+          "type": "string",
+          "enum": ["lbs", "kg"],
+          "description": "Preferred weight unit."
+        },
+        "defaultRestSeconds": {
+          "type": "number",
+          "description": "Default rest timer duration in seconds (10 to 600)."
+        },
+        "autoStartRestTimer": {
+          "type": "boolean",
+          "description": "Whether completing a set starts the rest timer automatically."
+        },
+        "showWeightColumn": {
+          "type": "boolean",
+          "description": "Whether the optional weight input column is visible during logging."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "weightUnit",
+        "defaultRestSeconds",
+        "autoStartRestTimer",
+        "showWeightColumn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutTemplate": {
+      "title": "WorkoutTemplate",
+      "description": "A user-named reusable workout routine containing ordered exercises and target sets/reps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Custom workout name."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Optional workout notes."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded ordered list (max 40) of exercise targets in this workout."
+        },
+        "lastCompletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp of the most recent completed session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workout template was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workout template was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "notes",
+        "exercises",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomExercise": {
+      "title": "CustomExercise",
+      "description": "A user-defined exercise added alongside the public exercise database.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Exercise display name."
+        },
+        "primaryMuscle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Primary target muscle group."
+        },
+        "equipment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Required equipment."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Exercise category (e.g., strength, stretching, cardio)."
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Optional coaching cues or setup instructions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "primaryMuscle",
+        "equipment",
+        "category",
+        "instructions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "An immutable completed workout log record used for history and progress charts.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user ID."
+        },
+        "workoutId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reference ID of the workout template executed."
+        },
+        "workoutName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Snapshot of the workout name when completed."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when session started."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was saved."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Total elapsed workout duration in seconds."
+        },
+        "totalSetsCompleted": {
+          "type": "number",
+          "description": "Total completed sets logged."
+        },
+        "totalReps": {
+          "type": "number",
+          "description": "Total reps completed across all exercises."
+        },
+        "totalVolume": {
+          "type": "number",
+          "description": "Total weight x reps volume."
+        },
+        "weightUnit": {
+          "type": "string",
+          "enum": ["lbs", "kg"],
+          "description": "Weight unit used during the session."
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded ordered list (max 40) of logged exercises and sets."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workoutId",
+        "workoutName",
+        "startedAt",
+        "completedAt",
+        "durationSeconds",
+        "totalSetsCompleted",
+        "totalReps",
+        "totalVolume",
+        "weightUnit",
+        "exercises"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and profile document; owner-only read/write, no listing."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutTemplate" },
+      "description": "User-created reusable workout templates."
+    },
+    "/users/{userId}/customExercises/{exerciseId}": {
+      "schema": { "$ref": "#/entities/CustomExercise" },
+      "description": "User-created custom gym exercises."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Immutable completed workout session logs for history and progress analytics."
+    }
+  }
+}

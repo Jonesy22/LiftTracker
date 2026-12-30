@@ -1,0 +1,87 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Generate or sync iOS project
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Apply LiftTracker App Icon (1024x1024)
+        run: |
+          ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          if [ -f "resources/icon.png" ] && [ -d "$ICON_DIR" ]; then
+            cp resources/icon.png "$ICON_DIR/AppIcon-512@2x.png"
+          fi
+
+      - name: Ensure Firebase config note
+        run: |
+          if [ ! -f "firebase-applet-config.json" ]; then
+            echo "::warning::firebase-applet-config.json is missing — ensure it is committed or injected via GitHub secrets."
+          fi
+
+      - name: Build unsigned Xcode archive
+        run: |
+          cd ios/App
+          if [ -f "App.xcworkspace/contents.xcworkspacedata" ]; then
+            xcodebuild archive \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -destination "generic/platform=iOS" \
+              -archivePath "$RUNNER_TEMP/App.xcarchive" \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO
+          else
+            xcodebuild archive \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -destination "generic/platform=iOS" \
+              -archivePath "$RUNNER_TEMP/App.xcarchive" \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO
+          fi
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -r "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -r LiftTracker-unsigned.ipa Payload
+          mkdir -p "${{ github.workspace }}/build"
+          mv LiftTracker-unsigned.ipa "${{ github.workspace }}/build/"
+
+      - name: Upload LiftTracker-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiftTracker-unsigned-ipa
+          path: ${{ github.workspace }}/build/LiftTracker-unsigned.ipa
+          retention-days: 30

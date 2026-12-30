@@ -1,0 +1,6 @@
+{
+  "name": "LiftTracker",
+  "description": "A bold dark-mode workout tracker PWA with unlimited named workouts, live sets and reps logging, an 800+ exercise library, custom exercises, built-in rest timer, progress charts, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
